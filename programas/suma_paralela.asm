@@ -1,6 +1,6 @@
 // Programa 1: Suma paralela entre las dos CPUs
 // CPU 0 suma del 1 al 5 (guarda en RAM[50])
-// CPU 1 suma del 6 al 10 (guarda en RAM[51])
+// CPU 1 suma del 6 al 10 (guarda en RAM[8301])
 // Resultado total (55) queda en RAM[52]
 
 // Partimos en CPU 0
@@ -46,19 +46,17 @@ D;JEQ           // Mientras la bandera sea 0 seguimos esperando
 // Juntamos los dos subtotales
 @50
 D=M
-@51
+@8301
 D=D+M
 @52
 M=D             // Guardamos el 55 final en RAM[52]
 
-(FIN_PROGRAMA)
-@FIN_PROGRAMA
-0;JMP
+CPU_STOP        // Detenemos la CPU 0
 
 
 // Codigo que ejecuta la CPU 1 (suma 6..10)
 (RUTINA_CPU1)
-@51
+@8301
 M=0             // Acumulador en 0
 @6
 D=A
@@ -75,7 +73,7 @@ D;JGT           // Si j > 10 salimos
 
 @8200
 D=M
-@51
+@8301
 M=D+M           // Sumamos j al acumulador
 @8200
 M=M+1           // j++
