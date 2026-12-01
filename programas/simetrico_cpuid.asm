@@ -25,8 +25,7 @@ D=M
 D;JEQ               // Espera el aviso de la CPU 1
 
 (FIN)
-@FIN
-0;JMP
+CPU_STOP
 
 // Parte de la CPU 1
 (RAMA_CPU1)
